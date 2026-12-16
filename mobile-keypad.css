@@ -1,0 +1,28 @@
+/* V11.3.1: only input UI, no storage or API changes. */
+.mobile-modes{display:flex;gap:6px;margin:12px 0}
+.mobile-modes button{flex:1;background:#e7eef6;color:#173654;min-height:44px}
+.mobile-modes button[aria-pressed=true]{background:#1964a3;color:#fff}
+.mobile-keypad{border:1px solid #cbd7e5;border-radius:10px;background:#f4f7fb;padding:12px;margin:10px 0}
+.keypad-display{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #cbd7e5;border-radius:8px;padding:8px 12px;margin-bottom:8px}
+#keypadNumber{font-size:28px;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums}
+.keypad-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.keypad-keys button{min-height:48px;font-size:21px;font-weight:700}
+.keypad-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.keypad-actions button{min-height:46px}
+#keypadStatus{min-height:1.5em;margin:7px 0;color:#8c341c;font-size:14px}
+.keypad-summary{background:white;border:1px solid #cbd7e5;border-radius:7px;padding:8px;overflow-wrap:anywhere;margin-bottom:6px}
+#keypadSelected{font-variant-numeric:tabular-nums;color:#17683c;font-weight:600}
+#candidateButtons button,.mobile-modes button,.mobile-keypad button,#save{touch-action:manipulation}
+@media(max-width:900px),(pointer:coarse){#candidateButtons button{min-height:44px}#entry .toolbar button{min-height:44px}}
+
+/* BETA 02: distinguish optional invalid reason from candidate input. */
+.invalid-details{border:1px solid #d6b77a;background:#fff9ed;border-radius:8px;padding:10px 12px;margin:12px 0}
+.invalid-details summary{cursor:pointer;font-weight:600;color:#784b14;min-height:32px}
+.invalid-details input{background:#fff;border-color:#b98c45}
+#invalid[aria-invalid=true],#editInvalid[aria-invalid=true]{border:2px solid #b91c1c}
+#invalidWarning,#editInvalidWarning{font-weight:600;overflow-wrap:anywhere;margin:8px 0}
+#touchSelected{color:#17683c;font-weight:600;overflow-wrap:anywhere}
+
+/* BETA 03: feedback belongs to the ballot-entry view only. */
+#entryMessage{color:#8c341c;background:#fff4e5;border:1px solid #e7c69a;border-radius:6px;padding:10px;margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+#entryMessage:empty{display:none}
